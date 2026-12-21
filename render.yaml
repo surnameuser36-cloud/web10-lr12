@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: tusur-lr1-variant10
+    runtime: python
+    plan: free
+    rootDir: "lr1/flask_app"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 120 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: SECRET_KEY
+        generateValue: true
+
+  - type: web
+    name: tusur-lr2-variant10
+    runtime: python
+    plan: free
+    rootDir: "lr2/api"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 main:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
